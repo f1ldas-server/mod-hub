@@ -119,7 +119,7 @@ def read_bag(repo):
             "sha256": hashlib.sha256(data).hexdigest(), "url": asset["browser_download_url"],
             "downloads": sum(a.get("download_count", 0) for _, a in mine),
             "page": f"{BASE}/bags/{urllib.parse.quote(repo['owner']['login'])}/{urllib.parse.quote(repo['name'])}/",
-            "source": repo["html_url"]}
+            "source": repo["html_url"], "created": str(repo.get("created_at") or "")}
 
 
 # ================================================================ design (same look as the CLI)
@@ -286,6 +286,20 @@ def bag_page(b):
 <h2>Details</h2><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)}</dl>""")
 
 
+def unique_by_name(bags):
+    """Two repositories can race for one name inside the same hour: the older repository keeps it."""
+    kept, taken = [], set()
+    for bag in sorted(bags, key=lambda x: (x["created"] or "9", x["owner"].lower())):
+        key = bag["name"].lower()
+        if key in taken:
+            print(f"skipped {bag['owner']}/{bag['repo']}: the name {bag['name']} belongs to an older bag",
+                  file=sys.stderr)
+            continue
+        taken.add(key)
+        kept.append(bag)
+    return kept
+
+
 def write(path, text):
     path = os.path.join(OUT, *path.split("/"))
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -307,6 +321,7 @@ def main():
             continue
         if bag:
             bags.append(bag)
+    bags = unique_by_name(bags)
     bags.sort(key=lambda b: b["updated"], reverse=True)
     write("index.html", index_page(bags))
     for b in bags:
