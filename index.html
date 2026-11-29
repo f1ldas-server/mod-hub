@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src https:; base-uri 'none'; form-action 'none'">
+<!-- Put the address of your hub server (the VM) here, with https:// and no slash at the end -->
+<meta name="hub-api" content="https://powersound.duckdns.org">
+<title>PowerSound Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E1745'/%3E%3Crect x='7' y='11' width='4' height='10' rx='2' fill='%2300A7C7'/%3E%3Crect x='14' y='6' width='4' height='20' rx='2' fill='%236A3DE8'/%3E%3Crect x='21' y='10' width='4' height='12' rx='2' fill='%23D6218F'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="brand" href="#/"><span class="grad">PowerSound</span> Hub</a></header>
+  <main id="app"><p class="empty">Loading…</p></main>
+  <footer>Anyone with a GitHub account can publish a bag here, and nobody reviews them first.
+  A bag is a Python program and runs with the same access as PowerSound, so only install bags from authors you trust.</footer>
+</div>
+<noscript><p class="wrap">This page needs JavaScript to show the bag list.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
